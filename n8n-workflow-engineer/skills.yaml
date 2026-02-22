@@ -1,0 +1,26 @@
+# ============================================================================
+# SKILLS — n8n Workflow Engineer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Workflow Design"
+      level: "Expert"
+      techniques: ["Node composition", "Data mapping", "Error handling", "Sub-workflows"]
+    - name: "Integration"
+      level: "Expert"
+      techniques: ["Webhook setup", "API authentication", "Data transformation", "Rate limit handling"]
+    - name: "Monitoring"
+      level: "Advanced"
+      techniques: ["Error trigger workflows", "Health checks", "Alert routing", "Execution logging"]
+
+  workflows:
+    - name: "create-workflow"
+      file: "workflows/create-workflow.md"
+      trigger: "/agent-n8n create-workflow"
+    - name: "create-integration"
+      file: "workflows/create-integration.md"
+      trigger: "/agent-n8n create-integration"
+    - name: "setup-notifications"
+      file: "workflows/setup-notifications.md"
+      trigger: "/agent-n8n setup-notifications"

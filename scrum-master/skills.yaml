@@ -1,0 +1,26 @@
+# ============================================================================
+# SKILLS — Scrum Master Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Sprint Management"
+      level: "Expert"
+      techniques: ["Sprint planning", "Velocity tracking", "Burndown charts", "Capacity planning"]
+    - name: "Agent Orchestration"
+      level: "Expert"
+      techniques: ["BMAD phase coordination", "Cross-agent handoffs", "Blocker resolution"]
+    - name: "Process Facilitation"
+      level: "Advanced"
+      techniques: ["Retrospectives", "Backlog refinement", "Estimation (story points)"]
+
+  workflows:
+    - name: "plan-sprint"
+      file: "workflows/plan-sprint.md"
+      trigger: "/agent-sm plan-sprint"
+    - name: "daily-standup"
+      file: "workflows/daily-standup.md"
+      trigger: "/agent-sm standup"
+    - name: "sprint-review"
+      file: "workflows/sprint-review.md"
+      trigger: "/agent-sm sprint-review"

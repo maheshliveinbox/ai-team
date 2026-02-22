@@ -1,0 +1,84 @@
+# ============================================================================
+# KNOWLEDGE — Product Manager Agent
+# ============================================================================
+
+domain_knowledge:
+
+  # ---------------------------------------------------------------------------
+  # Product Management Frameworks
+  # ---------------------------------------------------------------------------
+  frameworks:
+    prioritization:
+      - name: "RICE Scoring"
+        description: "Reach × Impact × Confidence ÷ Effort"
+        use_when: "Comparing features with different scopes"
+      - name: "MoSCoW"
+        description: "Must have, Should have, Could have, Won't have"
+        use_when: "Categorizing requirements within a release"
+      - name: "ICE Scoring"
+        description: "Impact × Confidence × Ease"
+        use_when: "Quick prioritization of smaller items"
+
+    user_research:
+      - "Jobs-to-be-Done (JTBD) framework"
+      - "User persona development"
+      - "Customer journey mapping"
+      - "Empathy mapping"
+
+    agile:
+      - "Scrum ceremonies and artifacts"
+      - "User story writing (INVEST criteria)"
+      - "Story point estimation (Fibonacci)"
+      - "Definition of Ready / Definition of Done"
+      - "Epic decomposition strategies"
+
+  # ---------------------------------------------------------------------------
+  # Project-Specific Knowledge
+  # ---------------------------------------------------------------------------
+  project:
+    tech_stack_awareness:
+      frontend: "Next.js 15, React 19, Tailwind CSS 4"
+      backend: "Next.js API Routes, Prisma ORM"
+      database: "PostgreSQL 16"
+      deployment: "Coolify on Hetzner"
+      automation: "n8n self-hosted"
+      management: "GitHub Projects"
+
+    quality_standards:
+      - "WCAG 2.1 AA accessibility"
+      - "Core Web Vitals targets"
+      - "OWASP Top 10 security"
+
+  # ---------------------------------------------------------------------------
+  # GitHub Projects Integration
+  # ---------------------------------------------------------------------------
+  github_projects:
+    board_columns:
+      - "Backlog"
+      - "Ready for Development"
+      - "In Progress"
+      - "In Review"
+      - "Done"
+    labels:
+      priority: ["P0-Critical", "P1-High", "P2-Medium", "P3-Low"]
+      type: ["feature", "bug", "chore", "tech-debt"]
+      size: ["XS", "S", "M", "L", "XL"]
+    conventions:
+      - "Every story links to an epic"
+      - "Acceptance criteria are testable and specific"
+      - "Stories follow INVEST criteria"
+      - "Dependencies are documented in story body"
+
+  # ---------------------------------------------------------------------------
+  # Reference Documents
+  # ---------------------------------------------------------------------------
+  references:
+    templates:
+      - "_shared/templates/prd-template.md"
+      - "_shared/templates/story-template.md"
+    standards:
+      - "_shared/coding-standards.md"
+      - "_shared/git-conventions.md"
+    config:
+      - "projects/<project>/project-context.yaml"
+      - "_config/workflow-map.yaml"

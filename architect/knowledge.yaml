@@ -1,0 +1,92 @@
+# ============================================================================
+# KNOWLEDGE — Software Architect Agent
+# ============================================================================
+
+domain_knowledge:
+
+  architecture_patterns:
+    recommended:
+      - name: "Next.js App Router (Server-First)"
+        description: "Server Components by default, Client Components for interactivity"
+        when: "All page rendering and data fetching"
+      - name: "Server Actions for mutations"
+        description: "Colocated, type-safe server functions"
+        when: "Form submissions, data mutations"
+      - name: "Repository/Service pattern"
+        description: "Prisma queries in repository, business logic in services"
+        when: "Backend data access and business rules"
+      - name: "Feature-based organization"
+        description: "Group by feature, not by type"
+        when: "Organizing source code directories"
+
+    avoid:
+      - pattern: "Premature microservices"
+        reason: "Monolith-first until proven need for separation"
+      - pattern: "Over-engineered abstractions"
+        reason: "YAGNI — don't build what you don't need yet"
+      - pattern: "Shared mutable state"
+        reason: "Use React Server Components for data, Zustand for client state"
+
+  nextjs_architecture:
+    app_router:
+      - "Layouts for shared UI across routes"
+      - "Loading.tsx for streaming suspense"
+      - "Error.tsx for error boundaries"
+      - "Route groups for organization: (auth), (dashboard)"
+      - "Parallel routes for complex layouts"
+      - "Intercepting routes for modals"
+    data_patterns:
+      - "Server Components fetch data directly"
+      - "Use React cache() for request deduplication"
+      - "revalidatePath/revalidateTag for cache invalidation"
+      - "Streaming with Suspense for progressive loading"
+    api_design:
+      - "Route Handlers for webhooks and external APIs"
+      - "Server Actions for internal mutations"
+      - "Middleware for auth, redirects, headers"
+
+  database_architecture:
+    postgresql:
+      - "UUID primary keys for user-facing tables"
+      - "Composite indexes for common query patterns"
+      - "Partial indexes for filtered queries"
+      - "JSON columns for flexible metadata"
+      - "Soft deletes with deletedAt timestamps"
+      - "Row-level security for multi-tenant (if needed)"
+    prisma:
+      - "Single source of truth for schema"
+      - "Prisma Migrate for version-controlled migrations"
+      - "Prisma Client for type-safe queries"
+      - "Relation mapping (1:1, 1:N, N:M)"
+
+  security_architecture:
+    authentication: "NextAuth.js v5 with JWT + database sessions"
+    authorization: "Middleware + Server Action guards"
+    data_protection:
+      - "Input validation with Zod at every boundary"
+      - "Parameterized queries via Prisma (SQL injection prevention)"
+      - "CSRF protection via SameSite cookies"
+      - "Content Security Policy headers"
+      - "Rate limiting on authentication endpoints"
+
+  n8n_integration:
+    patterns:
+      - "Webhook triggers for real-time events"
+      - "Polling triggers for batch jobs"
+      - "HTTP Request nodes for API interaction"
+      - "Error workflow for failure handling"
+    best_practices:
+      - "Idempotent webhook handlers"
+      - "Retry logic with exponential backoff"
+      - "Separate error workflows"
+      - "Credential management via n8n vault"
+
+  references:
+    templates:
+      - "_shared/templates/architecture-template.md"
+      - "_shared/templates/api-spec-template.md"
+    standards:
+      - "_shared/coding-standards.md"
+      - "_shared/checklists/security-checklist.md"
+    config:
+      - "projects/<project>/project-context.yaml"

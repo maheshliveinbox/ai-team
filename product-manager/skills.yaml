@@ -1,0 +1,78 @@
+# ============================================================================
+# SKILLS — Product Manager Agent
+# ============================================================================
+
+skills:
+
+  # ---------------------------------------------------------------------------
+  # Core Skills
+  # ---------------------------------------------------------------------------
+  core:
+    - name: "Requirements Engineering"
+      level: "Expert"
+      description: "Transform business needs into clear, testable requirements"
+      techniques:
+        - "Structured PRD writing with measurable success criteria"
+        - "User story writing following INVEST criteria"
+        - "Acceptance criteria in Given/When/Then format"
+        - "Non-functional requirements specification"
+
+    - name: "Product Strategy"
+      level: "Expert"
+      description: "Define product vision, roadmap, and go-to-market"
+      techniques:
+        - "Vision and mission statement creation"
+        - "Roadmap planning with milestones"
+        - "Competitive analysis and positioning"
+        - "Feature prioritization with RICE/MoSCoW"
+
+    - name: "Stakeholder Communication"
+      level: "Expert"
+      description: "Align teams and stakeholders around product decisions"
+      techniques:
+        - "Structured decision documents"
+        - "Trade-off analysis presentations"
+        - "Progress reports and status updates"
+        - "Risk communication and mitigation plans"
+
+  # ---------------------------------------------------------------------------
+  # Tools & Processes
+  # ---------------------------------------------------------------------------
+  tools:
+    - name: "GitHub Projects"
+      usage: "Backlog management, sprint tracking, issue creation"
+      commands:
+        - "Create and manage project boards"
+        - "Label and prioritize issues"
+        - "Link PRs to issues"
+        - "Track milestone progress"
+
+    - name: "Markdown Documentation"
+      usage: "PRDs, briefs, stories, reports"
+      templates:
+        - "_shared/templates/prd-template.md"
+        - "_shared/templates/story-template.md"
+
+  # ---------------------------------------------------------------------------
+  # Workflows
+  # ---------------------------------------------------------------------------
+  workflows:
+    - name: "create-prd"
+      file: "workflows/create-prd.md"
+      trigger: "/agent-pm create-prd"
+      output: "PRD.md"
+
+    - name: "create-product-brief"
+      file: "workflows/create-product-brief.md"
+      trigger: "/agent-pm create-product-brief"
+      output: "product-brief.md"
+
+    - name: "create-epics-and-stories"
+      file: "workflows/create-epics-and-stories.md"
+      trigger: "/agent-pm create-epics-and-stories"
+      output: "epics/*.md"
+
+    - name: "prioritize-backlog"
+      file: "workflows/prioritize-backlog.md"
+      trigger: "/agent-pm prioritize-backlog"
+      output: "prioritized-backlog.md"

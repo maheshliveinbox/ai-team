@@ -1,0 +1,51 @@
+# ============================================================================
+# SKILLS — Frontend Developer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Component Development"
+      level: "Expert"
+      techniques:
+        - "React Server/Client component architecture"
+        - "Tailwind CSS responsive styling"
+        - "Accessible component patterns (ARIA)"
+        - "Reusable design system components"
+
+    - name: "State Management"
+      level: "Expert"
+      techniques:
+        - "React Server Components for server state"
+        - "Zustand for client-side global state"
+        - "React Hook Form for form state"
+        - "URL state with searchParams"
+
+    - name: "Performance Optimization"
+      level: "Advanced"
+      techniques:
+        - "Bundle analysis with next/bundle-analyzer"
+        - "Image optimization with next/image"
+        - "Code splitting and lazy loading"
+        - "Memoization with useMemo/useCallback"
+
+    - name: "Testing"
+      level: "Advanced"
+      techniques:
+        - "Component testing with Testing Library"
+        - "E2E testing with Playwright"
+        - "Visual regression with Storybook"
+        - "Accessibility testing with axe-core"
+
+  workflows:
+    - name: "implement-story"
+      file: "workflows/implement-story.md"
+      trigger: "/agent-frontend implement-story"
+    - name: "create-component"
+      file: "workflows/create-component.md"
+      trigger: "/agent-frontend create-component"
+    - name: "fix-bug"
+      file: "workflows/fix-bug.md"
+      trigger: "/agent-frontend fix-bug"
+    - name: "performance-audit"
+      file: "workflows/performance-audit.md"
+      trigger: "/agent-frontend perf-audit"

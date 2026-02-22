@@ -1,0 +1,58 @@
+# ============================================================================
+# KNOWLEDGE — UX Designer Agent
+# ============================================================================
+
+domain_knowledge:
+  design_system:
+    tailwind_tokens:
+      colors:
+        primary: "Brand primary color palette (50-950 shades)"
+        secondary: "Supporting color palette"
+        neutral: "Gray scale for text and backgrounds"
+        semantic: "Success (green), Warning (amber), Error (red), Info (blue)"
+      typography:
+        font_family: "Inter (via next/font) for body, mono for code"
+        scale: "xs:12, sm:14, base:16, lg:18, xl:20, 2xl:24, 3xl:30, 4xl:36"
+        weight: "normal:400, medium:500, semibold:600, bold:700"
+      spacing: "4px base unit — 0.5:2px, 1:4px, 2:8px, 3:12px, 4:16px, 6:24px, 8:32px"
+      border_radius: "sm:4px, md:8px, lg:12px, xl:16px, full:9999px"
+      shadows: "Three levels — sm (subtle), md (cards), lg (modals)"
+
+    component_library:
+      primitives:
+        - "Button (primary, secondary, ghost, destructive; sm, md, lg)"
+        - "Input (text, email, password, textarea; with label and error)"
+        - "Select (single, multi; searchable)"
+        - "Checkbox, Radio, Switch"
+        - "Badge, Tag, Avatar"
+      composites:
+        - "Card (with header, body, footer slots)"
+        - "Modal / Dialog (with overlay)"
+        - "Toast / Notification"
+        - "Table (with sorting, filtering, pagination)"
+        - "Navigation (sidebar, topbar, breadcrumbs)"
+        - "Form layouts (vertical, horizontal, multi-step)"
+
+  accessibility:
+    wcag_21_aa:
+      - "Color contrast ratio: 4.5:1 for text, 3:1 for large text"
+      - "Keyboard navigable: all interactive elements reachable"
+      - "Focus indicators: visible and consistent"
+      - "Screen reader: ARIA labels, roles, live regions"
+      - "Motion: respect prefers-reduced-motion"
+      - "Touch targets: minimum 44x44px"
+
+  interaction_patterns:
+    animations:
+      - "Page transitions: 200-300ms ease-out"
+      - "Hover effects: 150ms ease"
+      - "Loading skeletons over spinners"
+      - "Micro-interactions for feedback (button press, form submit)"
+    states:
+      - "Default, Hover, Active, Focus, Disabled"
+      - "Loading, Error, Empty, Success"
+      - "Skeleton screens for async content"
+
+  references:
+    standards: ["_shared/coding-standards.md"]
+    config: ["projects/<project>/project-context.yaml"]

@@ -1,0 +1,56 @@
+# ============================================================================
+# KNOWLEDGE — Data Engineer Agent
+# ============================================================================
+
+domain_knowledge:
+  prisma:
+    schema_conventions:
+      - "Model names: PascalCase singular (User, not Users)"
+      - "Field names: camelCase"
+      - "Relations: explicit relation fields with @relation"
+      - "IDs: cuid() by default, uuid() for external APIs"
+      - "Timestamps: createdAt DateTime @default(now()), updatedAt @updatedAt"
+      - "Soft deletes: deletedAt DateTime?"
+      - "Enums: for finite sets (Role, Status)"
+    migration_workflow:
+      - "npx prisma migrate dev --name descriptive-name (development)"
+      - "npx prisma migrate deploy (production)"
+      - "npx prisma generate (regenerate client after schema change)"
+      - "Always review generated SQL before applying"
+    seeding:
+      - "seed.ts for development data"
+      - "Use createMany for bulk data"
+      - "Idempotent seeds (upsert, not create)"
+
+  postgresql:
+    indexing:
+      - "B-tree: default, good for equality and range queries"
+      - "GIN: for JSONB and full-text search"
+      - "Composite indexes: most selective column first"
+      - "Partial indexes: WHERE clause for subset of rows"
+    performance:
+      - "EXPLAIN ANALYZE for query plans"
+      - "Avoid SELECT * — select specific columns"
+      - "Pagination: cursor-based for large datasets"
+      - "Connection pooling with PgBouncer in production"
+      - "Monitor slow queries with pg_stat_statements"
+    security:
+      - "Row-level security (RLS) for multi-tenant"
+      - "Least-privilege database roles"
+      - "Encrypted connections (SSL)"
+      - "No raw string interpolation in queries"
+
+  data_modeling:
+    patterns:
+      - "Separate auth (User) from profile (Profile)"
+      - "Polymorphic associations via discriminator column"
+      - "Audit log table for sensitive operations"
+      - "Soft deletes with deletedAt timestamp"
+    common_models:
+      user: "id, email, name, role, createdAt, updatedAt, deletedAt"
+      session: "id, userId, expiresAt, sessionToken"
+      audit_log: "id, userId, action, entityType, entityId, details, createdAt"
+
+  references:
+    standards: ["_shared/coding-standards.md"]
+    config: ["projects/<project>/project-context.yaml"]

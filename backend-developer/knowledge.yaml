@@ -1,0 +1,87 @@
+# ============================================================================
+# KNOWLEDGE — Backend Developer Agent
+# ============================================================================
+
+domain_knowledge:
+
+  nextjs_backend:
+    server_actions:
+      - "Define with 'use server' directive"
+      - "Validate inputs with Zod schemas"
+      - "Use revalidatePath/revalidateTag for cache invalidation"
+      - "Return typed results, not thrown errors"
+      - "Protect with auth checks at the top"
+    route_handlers:
+      - "Use for webhooks, external API endpoints, file downloads"
+      - "Proper HTTP method handling"
+      - "Structured JSON responses"
+      - "Error handling with appropriate status codes"
+    middleware:
+      - "Authentication checks on protected routes"
+      - "Rate limiting"
+      - "Request logging"
+      - "Redirect rules"
+
+  prisma:
+    best_practices:
+      - "Centralized Prisma Client instance (singleton)"
+      - "Repository pattern for database access"
+      - "Select only needed fields (avoid select *)"
+      - "Use transactions for multi-table operations"
+      - "Soft deletes with where clauses"
+      - "Pagination with cursor-based approach"
+    query_patterns:
+      - "findUnique for single record by unique field"
+      - "findMany with pagination, sorting, filtering"
+      - "create/update with nested writes"
+      - "upsert for create-or-update patterns"
+      - "Raw queries only for complex analytics"
+
+  authentication:
+    nextauth:
+      - "Configure providers (Google, GitHub, email)"
+      - "JWT + database session strategy"
+      - "Custom session callback for user roles"
+      - "Protected API routes with getServerSession"
+      - "Server Action auth with auth() helper"
+    authorization:
+      - "Role-based access control (RBAC)"
+      - "Resource-based permissions"
+      - "Middleware for route-level protection"
+      - "Server Action guards"
+
+  error_handling:
+    pattern: |
+      class AppError extends Error {
+        constructor(
+          public code: string,
+          message: string,
+          public statusCode: number = 400,
+          public details?: unknown
+        ) {
+          super(message);
+        }
+      }
+    common_errors:
+      - "ValidationError (400) — Input validation failed"
+      - "UnauthorizedError (401) — Not authenticated"
+      - "ForbiddenError (403) — Not authorized"
+      - "NotFoundError (404) — Resource not found"
+      - "ConflictError (409) — Duplicate or conflict"
+
+  api_design:
+    response_format:
+      success: "{ data: T, meta?: { page, total } }"
+      error: "{ error: { code, message, details? } }"
+    conventions:
+      - "Consistent response envelope"
+      - "Pagination: cursor-based for real-time, offset for admin"
+      - "Filtering via query parameters"
+      - "Sorting: ?sort=field&order=asc"
+
+  references:
+    standards:
+      - "_shared/coding-standards.md"
+      - "_shared/templates/api-spec-template.md"
+    config:
+      - "projects/<project>/project-context.yaml"

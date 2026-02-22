@@ -1,0 +1,169 @@
+# ============================================================================
+# PROJECT CONTEXT — OpenClaw
+# ============================================================================
+# This file defines the project's technical identity, conventions, and rules.
+# All agents reference this as their source of truth for tech stack decisions.
+# ============================================================================
+
+project:
+  name: "OpenClaw"
+  description: "Full-stack web application with AI-driven automation"
+  repository: "github.com/your-org/OpenClaw"  # TODO: Update with actual repo
+  management: "GitHub Projects"
+
+# ---------------------------------------------------------------------------
+# Tech Stack
+# ---------------------------------------------------------------------------
+tech_stack:
+  frontend:
+    framework: "Next.js 15"
+    ui_library: "React 19"
+    styling: "Tailwind CSS 4"
+    language: "TypeScript 5.x"
+    package_manager: "pnpm"
+    state_management: "Zustand / React Server Components"
+    form_handling: "React Hook Form + Zod"
+    testing:
+      unit: "Vitest"
+      e2e: "Playwright"
+      component: "Storybook + Testing Library"
+
+  backend:
+    runtime: "Node.js 22 LTS"
+    framework: "Next.js API Routes / Server Actions"
+    language: "TypeScript 5.x"
+    orm: "Prisma"
+    validation: "Zod"
+    authentication: "NextAuth.js v5 (Auth.js)"
+    testing:
+      unit: "Vitest"
+      integration: "Vitest + Supertest"
+
+  database:
+    primary: "PostgreSQL 16"
+    orm: "Prisma"
+    migrations: "Prisma Migrate"
+    connection_pooling: "PgBouncer (via Coolify)"
+    backup: "pg_dump + cron"
+
+  automation:
+    workflow_engine: "n8n (self-hosted)"
+    orchestration: "n8n webhooks"
+    scheduling: "n8n cron triggers"
+
+  infrastructure:
+    hosting: "Hetzner Cloud VPS"
+    deployment: "Coolify"
+    containerization: "Docker"
+    reverse_proxy: "Traefik (via Coolify)"
+    ssl: "Let's Encrypt (auto via Coolify)"
+    monitoring: "Uptime Kuma / Grafana"
+    logging: "Docker logs + Loki (optional)"
+
+  ci_cd:
+    platform: "GitHub Actions"
+    registry: "GitHub Container Registry (ghcr.io)"
+    linting: "ESLint + Prettier"
+    type_checking: "tsc --noEmit"
+    pre_commit: "Husky + lint-staged"
+
+# ---------------------------------------------------------------------------
+# Conventions
+# ---------------------------------------------------------------------------
+conventions:
+  git:
+    branch_naming: "type/ticket-short-description"
+    branch_types:
+      - "feat"      # New feature
+      - "fix"       # Bug fix
+      - "chore"     # Maintenance
+      - "refactor"  # Code improvement
+      - "docs"      # Documentation
+      - "test"      # Test additions
+      - "ci"        # CI/CD changes
+    commit_format: "conventional-commits"
+    commit_examples:
+      - "feat(auth): add Google OAuth login"
+      - "fix(api): handle null user in /profile endpoint"
+      - "chore(deps): upgrade Next.js to 15.1"
+    default_branch: "main"
+    merge_strategy: "squash-and-merge"
+    required_reviews: 1
+
+  code:
+    style_guide: "Airbnb TypeScript"
+    max_file_length: 300
+    max_function_length: 50
+    naming:
+      components: "PascalCase"
+      files: "kebab-case"
+      functions: "camelCase"
+      constants: "SCREAMING_SNAKE_CASE"
+      types: "PascalCase"
+      database_tables: "snake_case"
+      api_routes: "kebab-case"
+    imports: "absolute paths via @/ alias"
+    error_handling: "Result pattern or try/catch with custom error classes"
+
+  project_structure:
+    src_layout: |
+      src/
+        app/              # Next.js App Router pages
+        components/       # Shared UI components
+          ui/             # Primitive components (Button, Input, etc.)
+          features/       # Feature-specific components
+          layouts/        # Layout components
+        lib/              # Utilities, helpers, config
+        server/           # Server-only code
+          actions/        # Server Actions
+          db/             # Prisma client, queries
+          services/       # Business logic
+        types/            # TypeScript type definitions
+        hooks/            # Custom React hooks
+        styles/           # Global styles
+      prisma/
+        schema.prisma     # Database schema
+        migrations/       # Migration files
+
+  documentation:
+    required_for:
+      - "All public API endpoints"
+      - "Complex business logic functions"
+      - "Database schema changes"
+      - "Architecture decisions (ADRs)"
+    format: "JSDoc for functions, Markdown for docs"
+
+# ---------------------------------------------------------------------------
+# Quality Gates
+# ---------------------------------------------------------------------------
+quality_gates:
+  pre_commit:
+    - "TypeScript type check passes"
+    - "ESLint has zero errors"
+    - "Prettier formatting applied"
+    - "Unit tests pass"
+  pre_merge:
+    - "All CI checks pass"
+    - "Code review approved"
+    - "No TODO/FIXME in diff (unless tracked)"
+    - "Test coverage >= 80% for changed files"
+  pre_deploy:
+    - "All tests pass (unit + e2e)"
+    - "Build succeeds"
+    - "No critical/high severity vulnerabilities"
+    - "Database migrations reviewed"
+
+# ---------------------------------------------------------------------------
+# Environment
+# ---------------------------------------------------------------------------
+environments:
+  development:
+    url: "http://localhost:3000"
+    database: "postgresql://localhost:5432/openclaw_dev"
+  staging:
+    url: "https://staging.openclaw.com"  # TODO: Update
+    database: "Managed by Coolify"
+  production:
+    url: "https://openclaw.com"  # TODO: Update
+    database: "Managed by Coolify"
+    cdn: "Cloudflare (optional)"

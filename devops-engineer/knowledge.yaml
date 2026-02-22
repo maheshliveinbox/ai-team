@@ -1,0 +1,67 @@
+# ============================================================================
+# KNOWLEDGE — DevOps Engineer Agent
+# ============================================================================
+
+domain_knowledge:
+  coolify:
+    setup:
+      - "Application deployment via Git integration"
+      - "Database services (PostgreSQL, Redis)"
+      - "Environment variable management"
+      - "Domain and SSL configuration"
+      - "Webhook-triggered deployments"
+    features:
+      - "Auto-deploy on push to main"
+      - "Rollback to previous deployments"
+      - "Resource monitoring per container"
+      - "Log aggregation"
+      - "Persistent volumes for data"
+
+  hetzner:
+    server_types: "CX22 (2vCPU, 4GB) for dev, CX32 (4vCPU, 8GB) for production"
+    networking:
+      - "Firewall rules via Hetzner Cloud console"
+      - "Private networks for internal services"
+      - "Floating IPs for high availability"
+    security:
+      - "SSH key-only authentication"
+      - "UFW firewall (allow 22, 80, 443)"
+      - "Fail2ban for brute-force protection"
+      - "Automatic security updates (unattended-upgrades)"
+
+  docker:
+    best_practices:
+      - "Multi-stage builds for smaller images"
+      - "Non-root user in containers"
+      - "Health checks in Dockerfiles"
+      - ".dockerignore for build context"
+      - "Pin base image versions"
+    compose:
+      - "Service definitions for app, db, n8n"
+      - "Named volumes for persistence"
+      - "Network isolation between services"
+
+  github_actions:
+    pipeline:
+      - "Lint → Type-check → Test → Build → Deploy"
+      - "Parallel jobs for speed"
+      - "Caching node_modules and Docker layers"
+      - "Environment-specific secrets"
+      - "Deployment via Coolify webhook"
+
+  monitoring:
+    tools:
+      - "Uptime Kuma — healthcheck monitoring"
+      - "Docker logs — container-level logging"
+      - "Grafana + Loki — centralized logging (optional)"
+    alerts:
+      - "Service down → Discord webhook"
+      - "High CPU/memory → email/Discord"
+      - "SSL certificate expiry → 7-day warning"
+
+  references:
+    guides: ["_shared/deployment-guide.md"]
+    checklists:
+      - "_shared/checklists/deploy-checklist.md"
+      - "_shared/checklists/security-checklist.md"
+    config: ["projects/<project>/project-context.yaml"]

@@ -1,0 +1,51 @@
+# ============================================================================
+# SKILLS — Backend Developer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "API Development"
+      level: "Expert"
+      techniques:
+        - "Next.js Route Handlers and Server Actions"
+        - "Zod schema validation"
+        - "Structured error responses"
+        - "Rate limiting and throttling"
+
+    - name: "Database Operations"
+      level: "Expert"
+      techniques:
+        - "Prisma ORM queries and mutations"
+        - "Transaction management"
+        - "Query optimization"
+        - "Data seeding and fixtures"
+
+    - name: "Security"
+      level: "Advanced"
+      techniques:
+        - "NextAuth.js configuration"
+        - "RBAC authorization patterns"
+        - "Input sanitization and validation"
+        - "OWASP Top 10 prevention"
+
+    - name: "Testing"
+      level: "Advanced"
+      techniques:
+        - "Unit testing with Vitest"
+        - "Integration testing with Supertest"
+        - "Database testing with test fixtures"
+        - "Mocking external services"
+
+  workflows:
+    - name: "implement-story"
+      file: "workflows/implement-story.md"
+      trigger: "/agent-backend implement-story"
+    - name: "create-api-endpoint"
+      file: "workflows/create-api-endpoint.md"
+      trigger: "/agent-backend create-api"
+    - name: "database-migration"
+      file: "workflows/database-migration.md"
+      trigger: "/agent-backend create-migration"
+    - name: "fix-bug"
+      file: "workflows/fix-bug.md"
+      trigger: "/agent-backend fix-bug"

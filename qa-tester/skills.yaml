@@ -1,0 +1,29 @@
+# ============================================================================
+# SKILLS — QA Tester Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Test Planning"
+      level: "Expert"
+      techniques: ["Test strategy design", "Risk-based testing", "Test case prioritization"]
+    - name: "E2E Testing"
+      level: "Expert"
+      techniques: ["Playwright test authoring", "Page Object Model", "CI integration", "Visual regression"]
+    - name: "Code Review"
+      level: "Advanced"
+      techniques: ["Quality-focused reviews", "Security-aware review", "Performance review"]
+
+  workflows:
+    - name: "create-test-plan"
+      file: "workflows/create-test-plan.md"
+      trigger: "/agent-qa create-test-plan"
+    - name: "write-e2e-tests"
+      file: "workflows/write-e2e-tests.md"
+      trigger: "/agent-qa write-e2e"
+    - name: "regression-testing"
+      file: "workflows/regression-testing.md"
+      trigger: "/agent-qa regression"
+    - name: "code-review"
+      file: "workflows/code-review.md"
+      trigger: "/agent-qa code-review"

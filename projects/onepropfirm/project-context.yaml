@@ -1,0 +1,108 @@
+# ============================================================================
+# PROJECT CONTEXT — OnePropFirm
+# ============================================================================
+# Futures prop firm intelligence platform.
+# Monorepo with npm workspaces: frontend, backend, worker, admin, shared.
+# ============================================================================
+
+project:
+  name: "OnePropFirm"
+  id: "onepropfirm"
+  description: "Futures prop firm intelligence platform"
+  repository: "github.com/your-org/OnePropFirm"
+  type: "monorepo"
+
+# ---------------------------------------------------------------------------
+# Tech Stack
+# ---------------------------------------------------------------------------
+tech_stack:
+  frontend:
+    framework: "Astro 5"
+    language: "TypeScript"
+    styling: "TBD"
+    build_tool: "Vite 6"
+
+  backend:
+    framework: "Fastify 5"
+    language: "TypeScript"
+    runtime: "Node.js 22"
+
+  worker:
+    description: "Background job processor"
+    language: "TypeScript"
+    runtime: "Node.js 22"
+
+  admin:
+    description: "Admin dashboard"
+    language: "TypeScript"
+
+  database:
+    primary: "PostgreSQL 16"
+    orm: "Drizzle ORM"
+    cache: "Redis 7"
+
+  shared:
+    description: "Shared types, utilities, and validation schemas"
+
+  infrastructure:
+    hosting: "Hetzner Cloud VPS"
+    deployment: "Coolify"
+    containers: "Docker (multi-service compose)"
+    ci_cd: "GitHub Actions"
+
+# ---------------------------------------------------------------------------
+# Workspace Structure
+# ---------------------------------------------------------------------------
+workspaces:
+  - name: "frontend"
+    path: "frontend/"
+    framework: "Astro 5"
+  - name: "backend"
+    path: "backend/"
+    framework: "Fastify 5"
+  - name: "worker"
+    path: "worker/"
+    description: "Background jobs"
+  - name: "admin"
+    path: "admin/"
+    description: "Admin dashboard"
+  - name: "shared"
+    path: "shared/"
+    description: "Shared code (types, utils, validation)"
+
+# ---------------------------------------------------------------------------
+# Conventions
+# ---------------------------------------------------------------------------
+conventions:
+  git:
+    branch_naming: "type/short-description"
+    commit_format: "Conventional Commits"
+    main_branch: "main"
+    pr_required: true
+
+  code:
+    language: "TypeScript (strict mode)"
+    linting: "ESLint 9 (flat config)"
+    formatting: "Prettier"
+    pre_commit: "Husky + lint-staged"
+
+  docker:
+    dev: "docker-compose.yml (postgres + redis)"
+    prod: "docker-compose.prod.yml + individual Dockerfiles"
+    dockerfiles:
+      - "Dockerfile.frontend"
+      - "Dockerfile.backend"
+      - "Dockerfile.worker"
+      - "Dockerfile.admin"
+
+# ---------------------------------------------------------------------------
+# Environments
+# ---------------------------------------------------------------------------
+environments:
+  development:
+    database_url: "postgresql://postgres:postgres@localhost:5432/onepropfirm_dev"
+    redis_url: "redis://localhost:6379"
+  production:
+    hosting: "Hetzner VPS via Coolify"
+    database: "PostgreSQL 16 (managed container)"
+    cache: "Redis 7 (managed container)"

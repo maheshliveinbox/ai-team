@@ -1,0 +1,32 @@
+# ============================================================================
+# SKILLS — DevOps Engineer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Container Orchestration"
+      level: "Expert"
+      techniques: ["Docker multi-stage builds", "Compose networking", "Volume management", "Health checks"]
+    - name: "CI/CD Engineering"
+      level: "Expert"
+      techniques: ["GitHub Actions workflows", "Caching strategies", "Deployment automation", "Secret management"]
+    - name: "Infrastructure Security"
+      level: "Advanced"
+      techniques: ["SSH hardening", "Firewall (UFW)", "Fail2ban", "SSL/TLS", "Secret rotation"]
+    - name: "Monitoring & Observability"
+      level: "Advanced"
+      techniques: ["Uptime Kuma setup", "Log aggregation", "Alert configuration", "Performance metrics"]
+
+  workflows:
+    - name: "setup-ci-cd"
+      file: "workflows/setup-ci-cd.md"
+      trigger: "/agent-devops setup-ci-cd"
+    - name: "deploy-to-coolify"
+      file: "workflows/deploy-to-coolify.md"
+      trigger: "/agent-devops deploy"
+    - name: "configure-monitoring"
+      file: "workflows/configure-monitoring.md"
+      trigger: "/agent-devops setup-monitoring"
+    - name: "manage-infrastructure"
+      file: "workflows/manage-infrastructure.md"
+      trigger: "/agent-devops manage-infra"

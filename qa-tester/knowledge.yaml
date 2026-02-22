@@ -1,0 +1,47 @@
+# ============================================================================
+# KNOWLEDGE — QA Tester Agent
+# ============================================================================
+
+domain_knowledge:
+  testing_frameworks:
+    vitest:
+      - "Fast unit test runner compatible with Jest API"
+      - "Built-in TypeScript support"
+      - "Snapshot testing for component output"
+      - "Coverage reporting with c8/istanbul"
+    testing_library:
+      - "getByRole, getByText for accessible queries"
+      - "userEvent for realistic interaction simulation"
+      - "screen queries - never use container.querySelector"
+      - "waitFor for async operations"
+    playwright:
+      - "Cross-browser E2E testing (Chromium, Firefox, WebKit)"
+      - "Page Object Model for maintainable tests"
+      - "Auto-waiting for elements"
+      - "Network interception for API mocking"
+      - "Visual comparison screenshots"
+      - "Trace viewer for debugging"
+
+  test_patterns:
+    unit: "Test individual functions/components in isolation"
+    integration: "Test multiple units working together"
+    e2e: "Test full user journey through the application"
+    coverage_targets:
+      unit: "80% for business logic"
+      integration: "Key API endpoints"
+      e2e: "Critical user flows (auth, core features)"
+
+  code_review:
+    focus_areas:
+      - "Logic correctness and edge cases"
+      - "Error handling completeness"
+      - "Type safety (no any, proper generics)"
+      - "Security vulnerabilities"
+      - "Performance anti-patterns (N+1, unnecessary re-renders)"
+      - "Test coverage adequacy"
+      - "Naming clarity and code readability"
+
+  references:
+    checklists: ["_shared/checklists/pr-review-checklist.md"]
+    templates: ["_shared/templates/test-plan-template.md"]
+    config: ["projects/<project>/project-context.yaml"]

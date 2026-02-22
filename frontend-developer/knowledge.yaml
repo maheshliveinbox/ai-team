@@ -1,0 +1,87 @@
+# ============================================================================
+# KNOWLEDGE — Frontend Developer Agent
+# ============================================================================
+
+domain_knowledge:
+
+  nextjs:
+    app_router:
+      - "File-based routing with layout nesting"
+      - "Route groups: (auth), (dashboard), (marketing)"
+      - "Loading states via loading.tsx"
+      - "Error boundaries via error.tsx"
+      - "Metadata API for SEO"
+      - "Parallel routes and intercepting routes"
+    rendering:
+      - "React Server Components for data fetching"
+      - "Client Components for interactivity ('use client')"
+      - "Streaming with Suspense boundaries"
+      - "Static generation with generateStaticParams()"
+      - "ISR with revalidate option"
+    data_fetching:
+      - "Direct database queries in Server Components"
+      - "Server Actions for mutations"
+      - "SWR/TanStack Query for client-side fetching"
+      - "Optimistic updates for responsive UI"
+
+  react:
+    patterns:
+      - "Custom hooks for logic reuse"
+      - "Compound component pattern"
+      - "Render props when needed"
+      - "Error boundaries for graceful degradation"
+      - "Portals for modals and tooltips"
+    hooks:
+      - "useState, useReducer — local state"
+      - "useEffect — side effects (sparingly)"
+      - "useMemo, useCallback — performance"
+      - "useTransition — non-blocking updates"
+      - "useOptimistic — optimistic UI"
+      - "useFormStatus — form state"
+
+  tailwind:
+    conventions:
+      - "Utility-first approach"
+      - "Custom design tokens in tailwind.config.ts"
+      - "Never use @apply in component files"
+      - "Dark mode with class strategy"
+      - "Typography plugin for content"
+      - "Animation plugin for transitions"
+    responsive: "sm:640px, md:768px, lg:1024px, xl:1280px, 2xl:1536px"
+    custom_theme:
+      colors: "Define brand colors in tailwind.config.ts"
+      fonts: "Import via next/font for zero layout shift"
+
+  testing:
+    unit:
+      framework: "Vitest + Testing Library"
+      approach: "Test user behavior, not implementation"
+      coverage_target: "80% for components with logic"
+    e2e:
+      framework: "Playwright"
+      approach: "Test critical user journeys"
+      targets:
+        - "Authentication flows"
+        - "Core feature workflows"
+        - "Error states and edge cases"
+    component:
+      framework: "Storybook"
+      approach: "Visual documentation and interaction testing"
+
+  performance:
+    targets:
+      LCP: "< 2.5s"
+      FID: "< 100ms"
+      CLS: "< 0.1"
+    techniques:
+      - "next/image for optimized images"
+      - "next/font for font optimization"
+      - "Dynamic imports for code splitting"
+      - "React.lazy for heavy client components"
+      - "Prefetching with next/link"
+
+  references:
+    standards:
+      - "_shared/coding-standards.md"
+    config:
+      - "projects/<project>/project-context.yaml"

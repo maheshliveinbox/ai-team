@@ -1,0 +1,66 @@
+# ============================================================================
+# KNOWLEDGE — n8n Workflow Engineer Agent
+# ============================================================================
+
+domain_knowledge:
+  n8n_core:
+    triggers:
+      - "Webhook Trigger — receives HTTP requests from the app"
+      - "Schedule Trigger — cron-based recurring tasks"
+      - "Manual Trigger — for testing and ad-hoc runs"
+      - "Error Trigger — catches workflow failures"
+    key_nodes:
+      - "HTTP Request — call external APIs"
+      - "Code — custom JavaScript for logic"
+      - "IF/Switch — conditional branching"
+      - "Set — transform and map data"
+      - "Merge — combine data from multiple branches"
+      - "Function — complex data transformations"
+    error_handling:
+      - "Error Trigger workflows for alerts"
+      - "Retry on failure (configurable per node)"
+      - "Try/Catch with error output"
+      - "Dead-letter workflows for unprocessable data"
+
+  integration_patterns:
+    app_to_n8n:
+      description: "App sends webhook to n8n for async processing"
+      examples:
+        - "User signup → welcome email workflow"
+        - "Payment received → receipt + notification workflow"
+        - "Content published → social media distribution"
+    n8n_to_app:
+      description: "n8n calls app API for data or updates"
+      examples:
+        - "Daily report generation → save to app database"
+        - "External event → update app state via API"
+    scheduled:
+      description: "Cron-triggered workflows"
+      examples:
+        - "Daily database backup verification"
+        - "Weekly analytics report"
+        - "Hourly health check notifications"
+
+  common_workflows:
+    notifications:
+      - "Discord webhook for deployment alerts"
+      - "Email via SMTP for user notifications"
+      - "Slack messages for team updates"
+    monitoring:
+      - "Health check pinger → alert on failure"
+      - "SSL cert expiry checker"
+      - "Database size monitor"
+    data_sync:
+      - "CRM data sync"
+      - "Analytics event forwarding"
+      - "Backup verification"
+
+  deployment:
+    self_hosted: "n8n deployed via Coolify on Hetzner VPS"
+    access: "Internal network only, webhook endpoints exposed via Traefik"
+    database: "SQLite for n8n internal (separate from app PostgreSQL)"
+    credentials: "Managed in n8n UI, encrypted at rest"
+
+  references:
+    config: ["projects/<project>/project-context.yaml"]
+    deployment: ["_shared/deployment-guide.md"]

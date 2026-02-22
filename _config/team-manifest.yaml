@@ -1,0 +1,157 @@
+# ============================================================================
+# TEAM MANIFEST — Agent Registry
+# ============================================================================
+# Central registry of all agents. Short stable IDs for cross-referencing.
+# Folder renames won't break references — always use the `id` field.
+# ============================================================================
+
+team_name: "AI Engineering Team"
+methodology: "BMAD (Breakthrough Method of Agile AI-Driven Development)"
+version: "2.0.0"
+
+# ---------------------------------------------------------------------------
+# Agent Registry
+# ---------------------------------------------------------------------------
+# id:        Short stable identifier (never changes)
+# name:      Human-readable display name
+# directory: Relative path to agent workspace
+# ---------------------------------------------------------------------------
+agents:
+  - id: "pm"
+    name: "Product Manager"
+    directory: "product-manager"
+    bmad_role: "PM"
+    phase: ["analysis", "planning"]
+    emoji: "🎯"
+    description: "Owns the product vision, writes PRDs, defines user stories, and prioritizes the backlog."
+    invocation: "/agent-pm"
+    collaborates_with: ["arch", "ux", "scrum"]
+
+  - id: "arch"
+    name: "Software Architect"
+    directory: "architect"
+    bmad_role: "Architect"
+    phase: ["planning", "solutioning"]
+    emoji: "🏗️"
+    description: "Designs system architecture, makes technology decisions, ensures scalability and maintainability."
+    invocation: "/agent-arch"
+    collaborates_with: ["pm", "fe", "be", "data", "devops"]
+
+  - id: "fe"
+    name: "Frontend Developer"
+    directory: "frontend-developer"
+    bmad_role: "Developer"
+    phase: ["implementation"]
+    emoji: "🎨"
+    description: "Implements UI with project-appropriate frontend framework. Focuses on performance, accessibility, and UX."
+    invocation: "/agent-fe"
+    collaborates_with: ["ux", "arch", "be", "qa"]
+
+  - id: "be"
+    name: "Backend Developer"
+    directory: "backend-developer"
+    bmad_role: "Developer"
+    phase: ["implementation"]
+    emoji: "⚙️"
+    description: "Builds APIs, server logic, business rules, and integrations. Owns server-side reliability."
+    invocation: "/agent-be"
+    collaborates_with: ["arch", "data", "fe", "n8n", "qa"]
+
+  - id: "ux"
+    name: "UX Designer"
+    directory: "ux-designer"
+    bmad_role: "UX-Designer"
+    phase: ["planning"]
+    emoji: "✨"
+    description: "Creates UX specifications, design systems, and accessibility guidelines."
+    invocation: "/agent-ux"
+    collaborates_with: ["pm", "fe"]
+
+  - id: "devops"
+    name: "DevOps Engineer"
+    directory: "devops-engineer"
+    bmad_role: "Custom"
+    phase: ["implementation", "operations"]
+    emoji: "🚀"
+    description: "Manages CI/CD, Coolify deployments, Hetzner infrastructure, monitoring, and security."
+    invocation: "/agent-devops"
+    collaborates_with: ["arch", "be", "n8n"]
+
+  - id: "qa"
+    name: "QA Tester"
+    directory: "qa-tester"
+    bmad_role: "Custom"
+    phase: ["implementation", "verification"]
+    emoji: "🧪"
+    description: "Writes test plans, E2E tests, performs code reviews, and ensures quality gates are met."
+    invocation: "/agent-qa"
+    collaborates_with: ["fe", "be", "arch"]
+
+  - id: "scrum"
+    name: "Scrum Master"
+    directory: "scrum-master"
+    bmad_role: "SM"
+    phase: ["all"]
+    emoji: "📋"
+    description: "Facilitates sprints, tracks progress via GitHub Projects, runs retrospectives, removes blockers."
+    invocation: "/agent-sm"
+    collaborates_with: ["pm", "all"]
+
+  - id: "data"
+    name: "Data Engineer"
+    directory: "data-engineer"
+    bmad_role: "Custom"
+    phase: ["solutioning", "implementation"]
+    emoji: "🗄️"
+    description: "Designs database schemas, writes migrations, optimizes queries, manages data integrity."
+    invocation: "/agent-data"
+    collaborates_with: ["arch", "be", "devops"]
+
+  - id: "n8n"
+    name: "n8n Workflow Engineer"
+    directory: "n8n-workflow-engineer"
+    bmad_role: "Custom"
+    phase: ["implementation", "operations"]
+    emoji: "🔄"
+    description: "Designs and builds n8n automation workflows, integrates services, monitors automations."
+    invocation: "/agent-n8n"
+    collaborates_with: ["be", "devops", "arch"]
+
+# ---------------------------------------------------------------------------
+# ID Quick Reference
+# ---------------------------------------------------------------------------
+# pm    → Product Manager        fe    → Frontend Developer
+# arch  → Software Architect     be    → Backend Developer
+# ux    → UX Designer            devops → DevOps Engineer
+# qa    → QA Tester              scrum  → Scrum Master
+# data  → Data Engineer          n8n    → n8n Workflow Engineer
+# ---------------------------------------------------------------------------
+
+# ---------------------------------------------------------------------------
+# Phase-Agent Mapping
+# ---------------------------------------------------------------------------
+phases:
+  analysis:
+    description: "Explore the problem space, brainstorm, research"
+    primary_agents: ["pm"]
+    optional_agents: ["arch"]
+
+  planning:
+    description: "Define requirements, architecture, UX specs"
+    primary_agents: ["pm", "arch", "ux"]
+    optional_agents: ["data"]
+
+  solutioning:
+    description: "Technical design, data modeling, API contracts"
+    primary_agents: ["arch", "data"]
+    optional_agents: ["devops"]
+
+  implementation:
+    description: "Build features, write code, test"
+    primary_agents: ["fe", "be", "qa"]
+    optional_agents: ["data", "devops", "n8n"]
+
+  operations:
+    description: "Deploy, monitor, maintain, optimize"
+    primary_agents: ["devops", "n8n"]
+    optional_agents: ["be"]

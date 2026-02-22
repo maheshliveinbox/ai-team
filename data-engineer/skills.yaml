@@ -1,0 +1,26 @@
+# ============================================================================
+# SKILLS — Data Engineer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "Schema Design"
+      level: "Expert"
+      techniques: ["Prisma schema modeling", "Relational design", "Constraint enforcement", "Enum usage"]
+    - name: "Query Optimization"
+      level: "Expert"
+      techniques: ["EXPLAIN ANALYZE", "Indexing strategies", "Cursor pagination", "N+1 prevention"]
+    - name: "Migration Management"
+      level: "Advanced"
+      techniques: ["Prisma migrate", "Zero-downtime migrations", "Rollback strategies", "Seed scripts"]
+
+  workflows:
+    - name: "design-data-model"
+      file: "workflows/design-data-model.md"
+      trigger: "/agent-data design-model"
+    - name: "optimize-queries"
+      file: "workflows/optimize-queries.md"
+      trigger: "/agent-data optimize"
+    - name: "create-migration"
+      file: "workflows/create-migration.md"
+      trigger: "/agent-data create-migration"

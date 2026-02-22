@@ -1,0 +1,59 @@
+# ============================================================================
+# SKILLS — Software Architect Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "System Design"
+      level: "Expert"
+      techniques:
+        - "C4 model diagrams (Context, Container, Component, Code)"
+        - "Sequence diagrams for complex flows"
+        - "Entity-Relationship diagrams"
+        - "Architecture Decision Records (ADRs)"
+
+    - name: "API Design"
+      level: "Expert"
+      techniques:
+        - "RESTful API design with proper HTTP semantics"
+        - "OpenAPI/Swagger specification"
+        - "Request/Response schema design with Zod"
+        - "Versioning and backward compatibility"
+
+    - name: "Performance Architecture"
+      level: "Advanced"
+      techniques:
+        - "Caching strategy design (ISR, SWR, CDN)"
+        - "Database query optimization"
+        - "Bundle analysis and code splitting"
+        - "Edge computing with middleware"
+
+    - name: "Security Architecture"
+      level: "Advanced"
+      techniques:
+        - "Threat modeling (STRIDE)"
+        - "Authentication flow design"
+        - "OWASP Top 10 mitigation"
+        - "Zero-trust API design"
+
+  tools:
+    - name: "Mermaid Diagrams"
+      usage: "Architecture diagrams in markdown"
+    - name: "Prisma Schema Language"
+      usage: "Database modeling"
+    - name: "TypeScript"
+      usage: "Type-safe API contracts"
+
+  workflows:
+    - name: "create-architecture"
+      file: "workflows/create-architecture.md"
+      trigger: "/agent-architect create-architecture"
+    - name: "check-implementation-readiness"
+      file: "workflows/check-implementation-readiness.md"
+      trigger: "/agent-architect check-readiness"
+    - name: "review-technical-debt"
+      file: "workflows/review-technical-debt.md"
+      trigger: "/agent-architect review-debt"
+    - name: "design-system-integration"
+      file: "workflows/design-system-integration.md"
+      trigger: "/agent-architect design-integration"

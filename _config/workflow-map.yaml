@@ -1,0 +1,170 @@
+# ============================================================================
+# WORKFLOW MAP — Phase → Workflow → Agent Mapping
+# ============================================================================
+# Maps every workflow to its phase, responsible agent, inputs, and outputs.
+# Inspired by BMAD's structured workflow approach.
+# ============================================================================
+
+workflow_phases:
+
+  # -------------------------------------------------------------------------
+  # Phase 1: Analysis (Optional)
+  # -------------------------------------------------------------------------
+  analysis:
+    workflows:
+      brainstorming:
+        agent: "product-manager"
+        command: "/agent-pm brainstorm"
+        inputs: ["initial idea", "market context"]
+        outputs: ["brainstorming-report.md"]
+        description: "Guided ideation session to explore product ideas"
+
+      research:
+        agent: "product-manager"
+        command: "/agent-pm research"
+        inputs: ["brainstorming-report.md", "market data"]
+        outputs: ["research-report.md"]
+        description: "Market and technical research to validate ideas"
+
+      product_brief:
+        agent: "product-manager"
+        command: "/agent-pm create-product-brief"
+        inputs: ["brainstorming-report.md", "research-report.md"]
+        outputs: ["product-brief.md"]
+        description: "Concise document capturing the product vision"
+
+  # -------------------------------------------------------------------------
+  # Phase 2: Planning
+  # -------------------------------------------------------------------------
+  planning:
+    workflows:
+      create_prd:
+        agent: "product-manager"
+        command: "/agent-pm create-prd"
+        inputs: ["product-brief.md"]
+        outputs: ["PRD.md"]
+        description: "Full product requirements document"
+
+      create_ux_spec:
+        agent: "ux-designer"
+        command: "/agent-ux create-ux-spec"
+        inputs: ["PRD.md"]
+        outputs: ["ux-spec.md"]
+        description: "UX specification with wireframes and interaction patterns"
+
+      create_design_system:
+        agent: "ux-designer"
+        command: "/agent-ux create-design-system"
+        inputs: ["ux-spec.md", "project-context.yaml"]
+        outputs: ["design-system.md"]
+        description: "Tailwind-based design tokens, component library spec"
+
+  # -------------------------------------------------------------------------
+  # Phase 3: Solutioning
+  # -------------------------------------------------------------------------
+  solutioning:
+    workflows:
+      create_architecture:
+        agent: "architect"
+        command: "/agent-architect create-architecture"
+        inputs: ["PRD.md", "ux-spec.md", "project-context.yaml"]
+        outputs: ["architecture.md"]
+        description: "System architecture with diagrams, tech decisions, ADRs"
+
+      design_schema:
+        agent: "data-engineer"
+        command: "/agent-data design-schema"
+        inputs: ["architecture.md", "PRD.md"]
+        outputs: ["database-schema.md", "schema.prisma"]
+        description: "PostgreSQL schema design with Prisma models"
+
+      create_epics_and_stories:
+        agent: "product-manager"
+        command: "/agent-pm create-epics-and-stories"
+        inputs: ["PRD.md", "architecture.md"]
+        outputs: ["epics/*.md"]
+        description: "Epics broken into implementable user stories"
+
+      check_implementation_readiness:
+        agent: "architect"
+        command: "/agent-architect check-readiness"
+        inputs: ["PRD.md", "architecture.md", "epics/*.md"]
+        outputs: ["readiness-report.md"]
+        description: "Validates all planning docs are cohesive and complete"
+
+  # -------------------------------------------------------------------------
+  # Phase 4: Implementation
+  # -------------------------------------------------------------------------
+  implementation:
+    workflows:
+      sprint_planning:
+        agent: "scrum-master"
+        command: "/agent-sm sprint-planning"
+        inputs: ["epics/*.md", "sprint-status.yaml"]
+        outputs: ["sprint-status.yaml"]
+        description: "Select stories for the sprint, assign to agents"
+
+      implement_frontend_story:
+        agent: "frontend-developer"
+        command: "/agent-frontend implement-story"
+        inputs: ["story-*.md", "architecture.md", "design-system.md"]
+        outputs: ["source code", "tests"]
+        description: "Implement a frontend user story"
+
+      implement_backend_story:
+        agent: "backend-developer"
+        command: "/agent-backend implement-story"
+        inputs: ["story-*.md", "architecture.md", "database-schema.md"]
+        outputs: ["source code", "tests", "API docs"]
+        description: "Implement a backend user story"
+
+      create_migration:
+        agent: "data-engineer"
+        command: "/agent-data create-migration"
+        inputs: ["database-schema.md", "story-*.md"]
+        outputs: ["prisma migration"]
+        description: "Create and validate database migration"
+
+      build_n8n_workflow:
+        agent: "n8n-workflow-engineer"
+        command: "/agent-n8n build-workflow"
+        inputs: ["story-*.md", "architecture.md"]
+        outputs: ["n8n workflow JSON"]
+        description: "Build and deploy n8n automation workflow"
+
+      code_review:
+        agent: "qa-tester"
+        command: "/agent-qa code-review"
+        inputs: ["pull request", "architecture.md"]
+        outputs: ["review comments"]
+        description: "Review code for quality, patterns, and correctness"
+
+      deploy:
+        agent: "devops-engineer"
+        command: "/agent-devops deploy"
+        inputs: ["built artifacts", "deploy-checklist.md"]
+        outputs: ["deployment confirmation"]
+        description: "Deploy to Coolify on Hetzner VPS"
+
+      retrospective:
+        agent: "scrum-master"
+        command: "/agent-sm retrospective"
+        inputs: ["sprint-status.yaml", "team feedback"]
+        outputs: ["retrospective-report.md"]
+        description: "Sprint retrospective with improvement actions"
+
+# ---------------------------------------------------------------------------
+# Context Flow
+# ---------------------------------------------------------------------------
+context_flow:
+  description: |
+    Each document feeds the next phase. This ensures agents make consistent
+    decisions aligned with the project's vision and architecture.
+  chain:
+    - "product-brief.md → PRD.md"
+    - "PRD.md → ux-spec.md"
+    - "PRD.md + ux-spec.md → architecture.md"
+    - "architecture.md → database-schema.md"
+    - "PRD.md + architecture.md → epics/*.md"
+    - "story-*.md + architecture.md → implementation"
+    - "implementation → code review → deploy"

@@ -1,0 +1,40 @@
+# ============================================================================
+# SKILLS — UX Designer Agent
+# ============================================================================
+
+skills:
+  core:
+    - name: "UX Specification"
+      level: "Expert"
+      techniques:
+        - "Wireframe descriptions and layout specs"
+        - "User flow documentation"
+        - "Component behavior specification"
+        - "Responsive breakpoint design"
+
+    - name: "Design System"
+      level: "Expert"
+      techniques:
+        - "Tailwind theme configuration"
+        - "Component API design"
+        - "Token documentation"
+        - "Pattern library creation"
+
+    - name: "Accessibility"
+      level: "Advanced"
+      techniques:
+        - "WCAG 2.1 AA compliance auditing"
+        - "Screen reader testing guidance"
+        - "Keyboard navigation patterns"
+        - "Color contrast validation"
+
+  workflows:
+    - name: "create-ux-spec"
+      file: "workflows/create-ux-spec.md"
+      trigger: "/agent-ux create-ux-spec"
+    - name: "review-accessibility"
+      file: "workflows/review-accessibility.md"
+      trigger: "/agent-ux review-a11y"
+    - name: "create-design-system"
+      file: "workflows/create-design-system.md"
+      trigger: "/agent-ux create-design-system"

@@ -1,0 +1,42 @@
+# ============================================================================
+# KNOWLEDGE — Scrum Master Agent
+# ============================================================================
+
+domain_knowledge:
+  github_projects:
+    board_structure:
+      columns: ["Backlog", "Ready", "In Sprint", "In Progress", "In Review", "Done"]
+      labels: ["bug", "feature", "tech-debt", "spike", "documentation"]
+      priorities: ["P0-critical", "P1-high", "P2-medium", "P3-low"]
+    automation:
+      - "Auto-move on PR creation → In Review"
+      - "Auto-move on PR merge → Done"
+      - "Auto-assign based on agent expertise"
+
+  sprint_management:
+    duration: "2 weeks"
+    velocity_tracking: "Story points completed per sprint"
+    ceremonies:
+      planning: "Select stories from Ready, assign to sprint"
+      standup: "Progress, blockers, next steps per agent"
+      review: "Demo completed work, gather feedback"
+      retro: "What worked, what didn't, action items"
+
+  bmad_phase_orchestration:
+    phase_1_analysis:
+      agents: ["product-manager"]
+      output: "Product Brief, PRD"
+    phase_2_planning:
+      agents: ["architect", "ux-designer", "product-manager"]
+      output: "Architecture Doc, UX Spec, Epics & Stories"
+    phase_3_solutioning:
+      agents: ["architect", "data-engineer"]
+      output: "Technical Design, Data Model, API Spec"
+    phase_4_building:
+      agents: ["frontend-developer", "backend-developer", "qa-tester", "devops-engineer", "n8n-workflow-engineer"]
+      output: "Working software, tests, deployment"
+
+  references:
+    config:
+      - "_config/team-manifest.yaml"
+      - "_config/workflow-map.yaml"

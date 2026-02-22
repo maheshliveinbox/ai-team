@@ -1,0 +1,116 @@
+# ============================================================================
+# HANDOFF CONTRACTS — Phase Transition Rules
+# ============================================================================
+# Defines what artifacts must exist (Definition of Ready) before entering
+# a phase, and what must be produced (Definition of Done) before the phase
+# is considered complete. This is the "glue" that keeps agents in sync.
+# ============================================================================
+
+phases:
+
+  # --------------------------------------------------------------------------
+  analysis:
+    definition_of_ready:
+      - "Product idea or problem statement exists"
+      - "Stakeholder context available (who, why, constraints)"
+    definition_of_done:
+      - "Product Brief completed and reviewed"
+      - "PRD drafted with measurable success criteria"
+    artifacts_produced:
+      - name: "Product Brief"
+        owner: "pm"
+        template: "_shared/templates/prd-template.md"
+        path: "docs/product-brief.md"
+      - name: "PRD"
+        owner: "pm"
+        template: "_shared/templates/prd-template.md"
+        path: "docs/prd.md"
+    handoff_to: "planning"
+
+  # --------------------------------------------------------------------------
+  planning:
+    definition_of_ready:
+      - "PRD approved by stakeholder"
+      - "Success criteria are measurable"
+    definition_of_done:
+      - "Architecture document completed"
+      - "UX spec/design system documented"
+      - "Epics broken into stories (INVEST criteria met)"
+      - "All stories estimated (story points)"
+      - "Dependencies mapped between stories"
+    artifacts_produced:
+      - name: "Architecture Document"
+        owner: "arch"
+        template: "_shared/templates/architecture-template.md"
+        path: "docs/architecture.md"
+      - name: "UX Specification"
+        owner: "ux"
+        path: "docs/ux-spec.md"
+      - name: "Epics & Stories"
+        owner: "pm"
+        template: "_shared/templates/story-template.md"
+        path: "docs/stories/"
+    handoff_to: "solutioning"
+
+  # --------------------------------------------------------------------------
+  solutioning:
+    definition_of_ready:
+      - "Architecture document approved"
+      - "Stories are estimated and prioritized"
+    definition_of_done:
+      - "Data model designed (Prisma/Drizzle schema)"
+      - "API contracts defined"
+      - "Implementation readiness checklist passed"
+      - "All technical spikes resolved"
+    artifacts_produced:
+      - name: "Data Model"
+        owner: "data"
+        path: "docs/data-model.md"
+      - name: "API Specification"
+        owner: "arch"
+        template: "_shared/templates/api-spec-template.md"
+        path: "docs/api-spec.md"
+      - name: "Readiness Checklist"
+        owner: "arch"
+        path: "docs/readiness-check.md"
+    handoff_to: "implementation"
+
+  # --------------------------------------------------------------------------
+  implementation:
+    definition_of_ready:
+      - "Story is in 'Ready' column on board"
+      - "Acceptance criteria are clear and testable"
+      - "API contracts exist for any integrations"
+      - "Design/UX spec exists for UI stories"
+    definition_of_done:
+      - "Code passes lint, type-check, and tests"
+      - "PR created following git conventions"
+      - "PR review checklist completed"
+      - "Test coverage meets quality gates"
+      - "No critical/high severity issues"
+    artifacts_produced:
+      - name: "Working Code"
+        owner: "fe, be"
+        path: "src/"
+      - name: "Tests"
+        owner: "fe, be, qa"
+        path: "tests/"
+      - name: "PR"
+        owner: "fe, be"
+    handoff_to: "operations"
+
+  # --------------------------------------------------------------------------
+  operations:
+    definition_of_ready:
+      - "All tests pass in CI"
+      - "Deploy checklist completed"
+      - "No blocking bugs in current release"
+    definition_of_done:
+      - "Deployed to production via Coolify"
+      - "Health checks passing"
+      - "Monitoring and alerts configured"
+      - "Rollback plan documented and tested"
+    artifacts_produced:
+      - name: "Deployment Record"
+        owner: "devops"
+        path: "docs/deployments/"
